@@ -1,17 +1,18 @@
 import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Predictions from "./pages/predictions";
-import Notifications from "./pages/Notifications";
-import "./style.css"; // import CSS once
+import { Routes, Route } from "react-router-dom";
 
-export default function App() {
+import AuthPage from "./pages/AuthPage";
+import FarmerDashboard from "./pages/FarmerDashboard";
+import BuyerDashboard from "./pages/BuyerDashboard";
+
+function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-      <Route path="/" element={<Predictions />} />
-        <Route path="/predictions" element={<Predictions />} />
-        <Route path="/notifications" element={<Notifications />} />
-      </Routes>
-    </BrowserRouter>
+    <Routes>
+      <Route path="/" element={<AuthPage />} />
+      <Route path="/dashboard/farmer" element={<FarmerDashboard />} />
+      <Route path="/dashboard/buyer" element={<BuyerDashboard />} />
+    </Routes>
   );
 }
+
+export default App;
