@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { api } from "../api"; // your axios instance
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom"; // ✅ important for navbar
 
 export default function Predictions() {
-  const location = useLocation();
+  const location = useLocation(); // ✅ needed for active nav link
 
   const [products, setProducts] = useState([]);
   const [predictions, setPredictions] = useState([]);
@@ -14,16 +14,18 @@ export default function Predictions() {
     reason: "",
   });
 
-  // Fetch products and predictions
+  // Fetch products and predictions from backend
   useEffect(() => {
-    api.get("/api/products/").then((res) => setProducts(res.data));
+    api.get("/products/").then((res) => setProducts(res.data));
     api.get("/price-predictions/").then((res) => setPredictions(res.data));
   }, []);
 
+  // Handle form changes
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
+  // Handle form submission
   async function handleSubmit(e) {
     e.preventDefault();
     try {
@@ -38,10 +40,10 @@ export default function Predictions() {
 
   return (
     <>
-      {/* NAVBAR */}
+      {/* ---------- NAVBAR ---------- */}
       <nav className="navbar">
         <div className="nav-left">
-          <img src="/images/logo.jpeg" alt="" />
+            <img src="/images/logo.jpeg" alt="" />
           <span className="brand">AgriPrice</span>
         </div>
         <ul className="nav-right">
@@ -64,7 +66,7 @@ export default function Predictions() {
       </nav>
 
       <div className="wrapper">
-        {/* LEFT PANEL */}
+        {/* ---------- LEFT PANEL ---------- */}
         <aside className="info-panel">
           <div className="market-section">
             <h3>
@@ -99,7 +101,7 @@ export default function Predictions() {
           </div>
         </aside>
 
-        {/* RIGHT FORM PANEL */}
+        {/* ---------- RIGHT FORM PANEL ---------- */}
         <main className="form-area">
           <div className="form-card">
             <h2 className="form-title">
@@ -174,11 +176,12 @@ export default function Predictions() {
               </button>
             </form>
 
-            {/* PREDICTION LIST */}
+            {/* ---------- PREDICTION LIST ---------- */}
             <ul className="prediction-list" style={{ marginTop: "1.5rem" }}>
               {predictions.map((p) => (
                 <li key={p.id}>
-                  <strong>{p.product.name}</strong> – {p.predicted_price} ({p.season})
+                  <strong>{p.product_name}</strong> – {p.predicted_price} (
+                  {p.season})
                 </li>
               ))}
             </ul>

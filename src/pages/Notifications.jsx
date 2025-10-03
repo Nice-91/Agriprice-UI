@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api } from "../api"; // your axios instance
+import { api } from "../api"; // your axios instance with baseURL + credentials
 import { Link } from "react-router-dom";
 
 export default function Notifications() {
@@ -8,32 +8,19 @@ export default function Notifications() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api.get("/notifications/")
-      .then((res) => setNotifications(res.data))
+    api.get("/notifications/")           // ✅ Your Django endpoint
+      .then(res => setNotifications(res.data))
       .catch(() => setError("Failed to load notifications."))
       .finally(() => setLoading(false));
   }, []);
 
-  // Mark notification as read
-  const markAsRead = async (id) => {
-    try {
-      await api.post(`/notifications/${id}/read/`);
-      setNotifications((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, is_read: true } : n))
-      );
-    } catch (err) {
-      console.error(err);
-      alert("Failed to mark as read");
-    }
-  };
-
   return (
     <div>
-      {/* NAVBAR */}
+      {/* ✅ TOP NAVBAR */}
       <nav className="navbar">
         <div className="nav-left">
           <img src="/images/logo.jpeg" alt="" />
-          <span className="brand">AgriPrice</span>
+           <span className="brand">AgriPrice</span>
         </div>
         <ul className="nav-right">
           <li>
@@ -42,7 +29,7 @@ export default function Notifications() {
             </Link>
           </li>
           <li>
-            <Link to="/predictions">
+            <Link to="/Predictions">
               <i className="fa-solid fa-chart-line"></i> Price Predictions
             </Link>
           </li>
@@ -54,7 +41,7 @@ export default function Notifications() {
         </ul>
       </nav>
 
-      {/* PAGE CONTENT */}
+      {/* ✅ PAGE CONTENT */}
       <div className="notifications-container">
         <h1 className="notifications-title">
           <i className="fa-solid fa-bell"></i> Notifications
@@ -73,31 +60,18 @@ export default function Notifications() {
                 No notifications yet.
               </p>
             ) : (
-              notifications.map((note) => (
-                <div
-                  key={note.id}
-                  className={`notification-card ${
-                    note.is_read ? "read" : "unread"
-                  }`}
-                >
+              notifications.map(note => (
+                <div key={note.id} className="notification-card">
                   <div className="icon">
                     <i className="fa-solid fa-bell"></i>
                   </div>
                   <div className="details">
-                    <h3>{note.product?.name || note.type}</h3>
+                    <h3>{note.title}</h3>
                     <p>{note.message}</p>
                     <span className="time">
                       {new Date(note.created_at).toLocaleString()}
                     </span>
                   </div>
-                  {!note.is_read && (
-                    <button
-                      className="btn-mark-read"
-                      onClick={() => markAsRead(note.id)}
-                    >
-                      Mark as read
-                    </button>
-                  )}
                 </div>
               ))
             )}
