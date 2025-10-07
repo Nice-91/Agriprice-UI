@@ -15,7 +15,6 @@ export default function FarmerDashboard() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [loggedUser, setLoggedUser] = useState(null);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   const API_URL = "https://agriprice-backend.onrender.com/api";
 
@@ -170,21 +169,6 @@ export default function FarmerDashboard() {
 
   return (
     <div className="farmer-dashboard">
-      <nav className="navbar">
-        <div className="logo">
-          <img src="/src/assets/logo.PNG" alt="logo" />
-          <p className="logo-heading">AgriPrice</p>
-        </div>
-        <div className="hamburger" onClick={() => setMenuOpen((prev) => !prev)}>
-          &#9776;
-        </div>
-        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <span>Products</span>
-          <span>Notifications</span>
-          <span>Price Predictions</span>
-          <span>Profile</span>
-        </div>
-      </nav>
       <form className="product-form" onSubmit={handleSubmit}>
         <h2>{formData.id ? "Edit Product" : "Add a Product"}</h2>
         <input name="name" placeholder="Product Name" value={formData.name} onChange={handleChange} required />

@@ -5,8 +5,7 @@ export default function BuyerDashboard() {
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [selectedFarmer, setSelectedFarmer] = useState(null); // Farmer info modal
+  const [selectedFarmer, setSelectedFarmer] = useState(null);
   const [farmerLoading, setFarmerLoading] = useState(false);
 
   const token = localStorage.getItem("token");
@@ -35,6 +34,7 @@ export default function BuyerDashboard() {
   const filteredProducts = products.filter((p) =>
     p.name.toLowerCase().includes(search.toLowerCase())
   );
+
   const viewFarmerProfile = async (product) => {
     if (!product.owner_username) {
       alert("Farmer information not available.");
@@ -62,28 +62,13 @@ export default function BuyerDashboard() {
 
   return (
     <div className="buyer-dashboard">
-      <nav className="navbar">
-        <div className="logo">
-          <img src="/src/assets/logo.PNG" />
-          <p className="logo-heading">AgriPrice</p>
-        </div>
-        <div className="hamburger" onClick={() => setMenuOpen((prev) => !prev)}>
-          &#9776;
-        </div>
-        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <span className="active">Products</span>
-          <span>Notifications</span>
-          <span>Price Predictions</span>
-          <span>Profile</span>
-        </div>
-        <input
-          type="text"
-          placeholder="Search products..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="search-bar"
-        />
-      </nav>
+      <input
+        type="text"
+        placeholder="Search products..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        className="search-bar"
+      />
 
       <div className="products-grid">
         {filteredProducts.length === 0 ? (
@@ -99,7 +84,7 @@ export default function BuyerDashboard() {
               </div>
               <h3>{product.name}</h3>
               <p>
-                Price:{product.price} RWF / {product.unit}
+                Price: {product.price} RWF / {product.unit}
               </p>
               <p>Owner: {product.owner_username || "Unknown"}</p>
               <button onClick={() => viewFarmerProfile(product)}>View Farmer</button>
